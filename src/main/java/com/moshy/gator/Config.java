@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 
 class Config {
     @JsonProperty("current_user_name")
-    private @NotNull String loggedInUser;
+    @NotNull String loggedInUser;
     @JsonProperty("db_url")
     private final @NotNull String databaseUrl;
 
@@ -43,15 +43,7 @@ class Config {
         return new File(homeDir + "/.config/bootdev/gator.json");
     }
 
-    public @NotNull String getLoggedInUser() {
-        return loggedInUser;
-    }
-
-    public void setLoggedInUser(@NotNull String loggedInUser) {
-        this.loggedInUser = loggedInUser;
-    }
-
     public @NotNull String getDatabaseUrl() {
         return databaseUrl;
     }
-};
+}

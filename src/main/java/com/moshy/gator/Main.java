@@ -14,9 +14,34 @@ public class Main {
         registeredCommands.put("login", (context, args, output) -> {
             if (args.size() != 1)
                 throw new IllegalArgumentException("expected username");
-            context.setLoggedInUser(args.getFirst());
+            final var user = args.getFirst();
+            if (context.dbUsers.findUserByName(user) != null)
+                context.config.loggedInUser = args.getFirst();
+            else
+                throw new IllegalArgumentException("nonexistent user");
         });
-
+        registeredCommands.put("register", (context, args, output) -> {
+            if (args.size() != 1)
+                throw new IllegalArgumentException("expected username");
+            context.dbUsers.createUser(args.getFirst());
+            context.config.loggedInUser = args.getFirst();
+        });
+        registeredCommands.put("reset", (context, args, output) ->
+           context.dbUsers.deleteAllUsers()
+        );
+        registeredCommands.put("users", (context, args, output) -> {
+            final var users = context.dbUsers.getAllUsers();
+            final var builder = new StringBuilder();
+            users.forEach(u -> {
+                builder.append("- ");
+                builder.append(u);
+                if (u.equals(context.config.loggedInUser)) {
+                    builder.append(" (current)");
+                }
+                builder.append('\n');
+            });
+            output.print(builder);
+        });
     }
 
     private static void run(@NotNull List<String> args) throws IOException, IllegalArgumentException {
@@ -26,9 +51,9 @@ public class Main {
             throw new IllegalArgumentException("unrecognized command " + cmdToken);
         }
         final var config = io("load", Config::load);
-        final var context = CommandContext.fromConfig(config);
+        final var context = new CommandContext(config);
         io("command", () -> handler.accept(context, args.subList(1, args.size()), System.out));
-        io("save", () -> context.updateConfig(config).save());
+        io("save", context.config::save);
     }
 
 

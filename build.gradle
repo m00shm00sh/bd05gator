@@ -1,17 +1,26 @@
 plugins {
     id 'java'
     id 'application'
+    id 'org.flywaydb.flyway' version '11.8.2'
+    id 'org.jooq.jooq-codegen-gradle' version '3.20.2'
 }
 
 group = 'com.moshy.gator'
 version = '0.0.1-SNAPSHOT'
 
 repositories {
+    mavenLocal()
     mavenCentral()
 }
 
 dependencies {
     compileOnly 'org.jetbrains:annotations:26.0.2'
+    implementation 'org.flywaydb:flyway-core:11.8.2'
+    implementation 'com.zaxxer:HikariCP:6.3.0'
+    implementation 'org.jooq:jooq:3.20.2'
+    compileOnly 'org.xerial:sqlite-jdbc:3.48.0.0'
+    jooqCodegen 'org.xerial:sqlite-jdbc:3.48.0.0'
+    runtimeOnly 'org.xerial:sqlite-jdbc:3.48.0.0'
     implementation 'com.fasterxml.jackson.core:jackson-core:2.19.0'
     implementation 'com.fasterxml.jackson.core:jackson-annotations:2.19.0'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.19.0'
@@ -19,14 +28,52 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'
 }
 
+application {
+    mainClass.set("${group}.Main")
+}
+
 test {
     useJUnitPlatform()
 }
 
-jar {
-    manifest {
-        attributes "Main-Class": "com.moshy.gator.Main"
+flyway {
+    url = "jdbc:sqlite:${projectDir}/data/db.db"
+}
+
+jooq {
+    configuration {
+        jdbc {
+            driver = "org.sqlite.JDBC"
+            url = "jdbc:sqlite:${projectDir}/data/db.db"
+        }
+        generator {
+            name = "org.jooq.codegen.JavaGenerator"
+
+            database {
+                name = "org.jooq.meta.sqlite.SQLiteDatabase"
+                excludes = "flyway_schema_history"
+            }
+            target {
+                packageName = "com.moshy.gator.generated"
+                directory = "build/generated-jooq"
+            }
+        }
     }
+}
+
+tasks.named("jooqCodegen") {
+    dependsOn("flywayMigrate")
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs += "build/generated-jooq"
+        }
+    }
+}
+
+jar {
     archiveBaseName = "${rootProject.name}"
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from {
