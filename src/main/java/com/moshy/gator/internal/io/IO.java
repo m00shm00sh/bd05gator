@@ -1,10 +1,10 @@
-package com.moshy.gator;
+package com.moshy.gator.internal.io;
 
 import java.io.IOException;
 
-class IO {
+public class IO {
     /** Provide more [context] to [IOException] */
-    static <R> R io(String context, CheckedSupplier<R> func) throws IOException {
+    public static <R> R io(String context, CheckedSupplier<R> func) throws IOException {
         try {
             return func.get();
         } catch (IOException e) {
@@ -12,7 +12,7 @@ class IO {
         }
     }
     /** Provide more [context] to [IOException] */
-    static void io(String context, CheckedCallback func) throws IOException {
+    public static void io(String context, CheckedCallback func) throws IOException {
         try {
             func.get();
         } catch (IOException e) {
@@ -22,11 +22,3 @@ class IO {
 
 }
 
-@FunctionalInterface
-interface CheckedSupplier<R> {
-    R get() throws IOException;
-}
-@FunctionalInterface
-interface CheckedCallback {
-    void get() throws IOException;
-}

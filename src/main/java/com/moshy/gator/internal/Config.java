@@ -1,4 +1,4 @@
-package com.moshy.gator;
+package com.moshy.gator.internal;
 
 import java.io.*;
 
@@ -7,9 +7,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.jetbrains.annotations.NotNull;
 
-class Config {
+public class Config {
     @JsonProperty("current_user_name")
-    @NotNull String loggedInUser;
+    @NotNull
+    public String loggedInUser;
     @JsonProperty("db_url")
     private final @NotNull String databaseUrl;
 

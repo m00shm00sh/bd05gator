@@ -1,4 +1,4 @@
-package com.moshy.gator.db;
+package com.moshy.gator.internal.db;
 
 import static com.moshy.gator.generated.tables.Users.USERS;
 import org.jetbrains.annotations.NotNull;

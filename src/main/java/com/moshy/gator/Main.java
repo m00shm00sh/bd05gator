@@ -1,11 +1,14 @@
 package com.moshy.gator;
 
-import org.jetbrains.annotations.NotNull;
+import com.moshy.gator.internal.Config;
+import com.moshy.gator.internal.Rss;
+import com.moshy.gator.internal.commands.*;
 
 import java.io.IOException;
 import java.util.*;
+import org.jetbrains.annotations.NotNull;
 
-import static com.moshy.gator.IO.io;
+import static com.moshy.gator.internal.io.IO.io;
 
 public class Main {
     private final static @NotNull Map<@NotNull String, @NotNull CommandConsumer> registeredCommands;
