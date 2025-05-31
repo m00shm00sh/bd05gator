@@ -45,6 +45,11 @@ public class Main {
             });
             output.print(builder);
         });
+        registeredCommands.put("agg", (context, args, output) -> {
+            final var url = "https://www.wagslane.dev/index.xml";
+            final var rss = Rss.fromUrl(url);
+            output.println(rss);
+        });
     }
 
     private static void run(@NotNull List<String> args) throws IOException, IllegalArgumentException {
