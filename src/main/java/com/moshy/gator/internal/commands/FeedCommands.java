@@ -15,15 +15,13 @@ public class FeedCommands {
             final var rss = Rss.fromUrl(url);
             output.println(rss);
         });
-        commands.put("addfeed", (context, args, output) -> {
+        commands.put("addfeed", LoggedInMiddleware.withLogin(
+                (context, args, output, uid) -> {
             final var name = args.get(0);
             final var url = args.get(1);
-            final var uid = context.currentUserID;
-            if (uid == null)
-                throw new IllegalArgumentException("no active user");
             final var fid = context.dbFeeds.addFeed(name, url, uid);
             context.dbFeedFollows.addFeedFollow(uid, fid);
-        });
+        }));
         commands.put("feeds", (context, args, output) -> {
             final var entries = context.dbFeeds.getFeeds();
             for (var e: entries) {
