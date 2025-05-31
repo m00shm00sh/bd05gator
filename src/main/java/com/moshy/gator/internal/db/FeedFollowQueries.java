@@ -10,7 +10,6 @@ import java.util.UUID;
 
 import static com.moshy.gator.generated.tables.Feeds.FEEDS;
 import static com.moshy.gator.generated.tables.FeedFollows.FEED_FOLLOWS;
-import static org.jooq.Records.mapping;
 
 public class FeedFollowQueries {
     private final @NotNull DSLContext db;
@@ -36,6 +35,15 @@ public class FeedFollowQueries {
         }
     }
 
+    public void deleteFeedFollow(@NotNull UUID userId, @NotNull String url) {
+        db.deleteFrom(FEED_FOLLOWS)
+            .using(FEEDS)
+            .where(FEED_FOLLOWS.FEED_ID.eq(FEEDS.ID)
+                .and(FEED_FOLLOWS.USER_ID.eq(userId))
+                .and(FEEDS.URL.eq(url))
+            )
+            .execute();
+    }
 
     public List<String> getFeedFollowsForUser(@NotNull UUID userId) {
         final var rows = db.select(FEEDS.NAME)

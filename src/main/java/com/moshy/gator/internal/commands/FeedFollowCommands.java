@@ -25,5 +25,10 @@ public class FeedFollowCommands {
                 output.println(e);
             }
         }));
+        commands.put("unfollow", LoggedInMiddleware.withLogin(
+                (context, args, output, uid) -> {
+            final var url = args.getFirst();
+            context.dbFeedFollows.deleteFeedFollow(uid, url);
+        }));
     }
 }
