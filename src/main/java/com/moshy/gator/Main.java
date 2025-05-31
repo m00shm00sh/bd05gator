@@ -18,16 +18,19 @@ public class Main {
             if (args.size() != 1)
                 throw new IllegalArgumentException("expected username");
             final var user = args.getFirst();
-            if (context.dbUsers.findUserByName(user) != null)
+            final var uid = context.dbUsers.findUserByName(user);
+            if (uid != null) {
                 context.config.loggedInUser = args.getFirst();
-            else
+                context.currentUserID = uid;
+            } else
                 throw new IllegalArgumentException("nonexistent user");
         });
         registeredCommands.put("register", (context, args, output) -> {
             if (args.size() != 1)
                 throw new IllegalArgumentException("expected username");
-            context.dbUsers.createUser(args.getFirst());
+            final var uid = context.dbUsers.createUser(args.getFirst());
             context.config.loggedInUser = args.getFirst();
+            context.currentUserID = uid;
         });
         registeredCommands.put("reset", (context, args, output) ->
            context.dbUsers.deleteAllUsers()
@@ -50,6 +53,21 @@ public class Main {
             final var rss = Rss.fromUrl(url);
             output.println(rss);
         });
+        registeredCommands.put("addfeed", (context, args, output) -> {
+            final var name = args.get(0);
+            final var url = args.get(1);
+            final var uid = context.currentUserID;
+            if (uid == null)
+                throw new IllegalArgumentException("no active user");
+            context.dbFeeds.addFeed(name, url, uid);
+        });
+        registeredCommands.put("feeds", (context, args, output) -> {
+            final var entries = context.dbFeeds.getFeeds();
+            for (var e: entries) {
+                System.out.println(e);
+            }
+        });
+
     }
 
     private static void run(@NotNull List<String> args) throws IOException, IllegalArgumentException {
@@ -68,7 +86,7 @@ public class Main {
     public static void main(String[] args) {
         try {
             run(Arrays.asList(args));
-        } catch (IllegalArgumentException | NoSuchElementException e) {
+        } catch (IllegalArgumentException | NoSuchElementException | IndexOutOfBoundsException e) {
             e.printStackTrace(System.err);
             System.exit(1);
         } catch (IOException e) {
