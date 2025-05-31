@@ -8,3 +8,8 @@ CREATE TABLE feeds (
 );
 CREATE INDEX feeds_name ON feeds(name);
 
+CREATE TRIGGER feeds_set_mtime AFTER UPDATE ON feeds
+FOR EACH ROW WHEN NEW.updated_at IS NULL
+BEGIN
+    UPDATE feeds SET updated_at = CURRENT_TIMESTAMP WHERE updated_at IS NULL;
+END;

@@ -1,7 +1,7 @@
 package com.moshy.gator.internal.db;
 
-import com.moshy.gator.generated.tables.Feeds;
-import com.moshy.gator.generated.tables.Users;
+import static com.moshy.gator.generated.tables.Feeds.FEEDS;
+import static com.moshy.gator.generated.tables.Users.USERS;
 import org.jetbrains.annotations.NotNull;
 import org.jooq.DSLContext;
 import org.jooq.exception.IntegrityConstraintViolationException;
@@ -18,11 +18,13 @@ public class FeedQueries {
         this.db = db;
     }
 
-    public void addFeed(@NotNull String name, @NotNull String url, @NotNull UUID userId) {
+    public UUID addFeed(@NotNull String name, @NotNull String url, @NotNull UUID userId) {
+        final var uuid = UUID.randomUUID();
         try {
-            db.insertInto(Feeds.FEEDS, Feeds.FEEDS. NAME, Feeds.FEEDS.URL, Feeds.FEEDS.USER_ID)
-                .values(name, url, userId)
+            db.insertInto(FEEDS, FEEDS.ID, FEEDS.NAME, FEEDS.URL, FEEDS.USER_ID)
+                .values(uuid, name, url, userId)
                 .execute();
+            return uuid;
         } catch (IntegrityConstraintViolationException unused) {
             throw new IllegalArgumentException("URL in use");
         }
@@ -34,10 +36,11 @@ public class FeedQueries {
         @NotNull String userName
     ) {
     }
+
     public @NotNull List<Entry> getFeeds() {
-        return db.select(Feeds.FEEDS.NAME, Feeds.FEEDS.URL, Users.USERS.NAME)
-            .from(Feeds.FEEDS)
-            .innerJoin(Users.USERS).on(Feeds.FEEDS.USER_ID.eq(Users.USERS.ID))
+        return db.select(FEEDS.NAME, FEEDS.URL, USERS.NAME)
+            .from(FEEDS)
+            .innerJoin(USERS).on(FEEDS.USER_ID.eq(USERS.ID))
             .fetch(mapping(Entry::new));
     }
 }

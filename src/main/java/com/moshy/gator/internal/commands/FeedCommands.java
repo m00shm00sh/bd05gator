@@ -26,7 +26,7 @@ public class FeedCommands {
         commands.put("feeds", (context, args, output) -> {
             final var entries = context.dbFeeds.getFeeds();
             for (var e: entries) {
-                System.out.println(e);
+                output.println(e);
             }
         });
     }
