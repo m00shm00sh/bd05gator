@@ -18,6 +18,7 @@ public class CommandContext {
     public UUID currentUserID;
     public final @NotNull UserQueries dbUsers;
     public final @NotNull FeedQueries dbFeeds;
+    public final @NotNull FeedFollowQueries dbFeedFollows;
 
     public CommandContext(@NotNull Config config) {
         this.config = config;
@@ -35,6 +36,7 @@ public class CommandContext {
         );
         this.dbUsers = new UserQueries(db);
         this.dbFeeds = new FeedQueries(db);
+        this.dbFeedFollows = new FeedFollowQueries(db);
 
         postInit();
     }

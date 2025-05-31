@@ -30,6 +30,13 @@ public class FeedQueries {
         }
     }
 
+    public UUID getFeedForUrl(@NotNull String url) {
+        final var result = db.select(FEEDS.ID).from(FEEDS).where(FEEDS.URL.eq(url)).fetchOne();
+        if (result == null)
+            return null;
+        return result.component1();
+    }
+
     public record Entry(
         @NotNull String name,
         @NotNull String url,

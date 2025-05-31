@@ -15,6 +15,7 @@ public class Main {
         registeredCommands = new HashMap<>();
         registeredCommands.putAll(UserCommands.commands);
         registeredCommands.putAll(FeedCommands.commands);
+        registeredCommands.putAll(FeedFollowCommands.commands);
     }
 
     private static void run(@NotNull List<String> args) throws IOException, IllegalArgumentException {

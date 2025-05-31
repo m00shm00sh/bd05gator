@@ -21,7 +21,8 @@ public class FeedCommands {
             final var uid = context.currentUserID;
             if (uid == null)
                 throw new IllegalArgumentException("no active user");
-            context.dbFeeds.addFeed(name, url, uid);
+            final var fid = context.dbFeeds.addFeed(name, url, uid);
+            context.dbFeedFollows.addFeedFollow(uid, fid);
         });
         commands.put("feeds", (context, args, output) -> {
             final var entries = context.dbFeeds.getFeeds();
