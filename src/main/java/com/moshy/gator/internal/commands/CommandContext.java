@@ -6,6 +6,7 @@ import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.jetbrains.annotations.NotNull;
 import org.jooq.DSLContext;
+import org.jooq.SQLDialect;
 import org.jooq.impl.DSL;
 import org.jooq.impl.DataSourceConnectionProvider;
 import org.jooq.impl.DefaultConfiguration;
@@ -30,9 +31,10 @@ public class CommandContext {
             hCfg.addDataSourceProperty("foreign_keys", "on");
         }
         @NotNull DSLContext db = DSL.using(
-                new DefaultConfiguration()
-                        .set(new DataSourceConnectionProvider(new HikariDataSource(hCfg)))
-                        .set(Executors.newVirtualThreadPerTaskExecutor())
+            new DefaultConfiguration()
+                .set(inferDialect(config.getDatabaseUrl()))
+                .set(new DataSourceConnectionProvider(new HikariDataSource(hCfg)))
+                .set(Executors.newVirtualThreadPerTaskExecutor())
         );
         this.dbUsers = new UserQueries(db);
         this.dbFeeds = new FeedQueries(db);
@@ -43,6 +45,14 @@ public class CommandContext {
 
     private void postInit() {
         this.currentUserID = this.dbUsers.findUserByName(this.config.loggedInUser);
+    }
+
+    private static SQLDialect inferDialect(@NotNull String jdbcUrl) {
+        if (jdbcUrl.startsWith("jdbc:sqlite:"))
+            return SQLDialect.SQLITE;
+        if (jdbcUrl.startsWith("jdbc:postgres:"))
+            return SQLDialect.POSTGRES;
+        return SQLDialect.DEFAULT;
     }
 }
 
