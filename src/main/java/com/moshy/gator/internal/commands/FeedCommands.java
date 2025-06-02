@@ -49,6 +49,14 @@ public class FeedCommands {
                 output.println(e);
             }
         });
+        commands.put("browse", LoggedInMiddleware.withLogin(
+            (context, args, output, user) -> {
+                final var limit = !args.isEmpty() ? Integer.parseInt(args.getFirst()) : 2;
+                final var entries = context.dbPostQueries.getPostsForUser(user, limit);
+                for (var e: entries) {
+                    output.println(e);
+                }
+        }));
     }
 
     private static String toIso8601(String s) {
@@ -62,7 +70,7 @@ public class FeedCommands {
         final var rss = Rss.fromUrl(next.url());
         rss.channel().forEach((ch) -> {
             ch.item().forEach((item) -> {
-                item.printTitle(out);
+                context.dbPostQueries.createPost(item, next.id());
             });
         });
     }
