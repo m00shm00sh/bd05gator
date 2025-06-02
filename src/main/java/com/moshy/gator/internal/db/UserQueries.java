@@ -33,7 +33,7 @@ public class UserQueries {
         return result != null ? result.component1() : null;
     }
     public @NotNull List<String> getAllUsers() {
-        final var query = db.select(Users.USERS.NAME).from(Users.USERS);
+        final var query = db.select(USERS.NAME).from(USERS);
         return (List<String>)query.fetch(0);
     }
     public void deleteAllUsers() {

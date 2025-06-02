@@ -7,6 +7,7 @@ import com.moshy.gator.internal.net.HtmlString;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
+import java.io.PrintStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -32,7 +33,11 @@ public record Rss(
         @NotNull String link,
         @NotNull HtmlString description,
         @NotNull String pubDate
-    ) { }
+    ) {
+        public void printTitle(PrintStream out) {
+            out.println(title);
+        }
+    }
 
     public static Rss fromUrl(String urlString) throws IOException {
         final var url = URI.create(urlString);
