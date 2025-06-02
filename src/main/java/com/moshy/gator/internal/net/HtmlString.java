@@ -13,6 +13,13 @@ public class HtmlString {
     public HtmlString(String htmlString) {
         this.value = Entities.unescape(htmlString);
     }
+    private HtmlString(@NotNull String unescapedString, Object tag) {
+        this.value = unescapedString;
+    }
+    public static HtmlString fromUnescaped(@NotNull String unescaped) {
+        return new HtmlString(unescaped, null);
+    }
+
 
     @Override
     public boolean equals(Object o) {
