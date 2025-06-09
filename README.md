@@ -1,4 +1,4 @@
-BootDev Gator, with Java, Jooq, and SQLite.
+BootDev Gator, with Java, Jackson serialization, Jooq, HikariCP, and SQLite.
 
 # Usage
 1. `./gradlew jooqCodegen`
@@ -27,3 +27,7 @@ Commands:
 - `feeds` - list all feeds
 - `agg $1` - aggregate all feeds at interval specified in first arg
 - `browse [$1]` - show latest posts from feeds logged-in user follows with optional limit in first arg
+
+TODO:
+- propagate DB url etc from gradle properties (as used by flyway migration and jooq codegen) to create a create\_initial\_json
+  app
