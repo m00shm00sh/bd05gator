@@ -1,15 +1,13 @@
-BootDev Gator, with Java, Jackson serialization, Jooq, HikariCP, and SQLite.
+BootDev Gator, with JS, as per instructions, more or less.
 
 # Usage
-1. `./gradlew jooqCodegen`
-2. `./gradle jar`
-3. `java -cp build/libs/gator-*.jar com.moshy.gator.Main  [args]`
+# npm run start ...
 
 # Config file
 A `gator.json` is expected in `~/.config/bootdev` with contents:
 ```
 {
-    db_url: [jdbc url],
+    db_url: [drizzle url],
     current_user_name: [string]
 }
 
@@ -28,6 +26,3 @@ Commands:
 - `agg $1` - aggregate all feeds at interval specified in first arg
 - `browse [$1]` - show latest posts from feeds logged-in user follows with optional limit in first arg
 
-TODO:
-- propagate DB url etc from gradle properties (as used by flyway migration and jooq codegen) to create a create\_initial\_json
-  app

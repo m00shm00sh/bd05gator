@@ -1,0 +1,35 @@
+{
+  "name": "gator",
+  "version": "1.0.0",
+  "description": "BootDev Gator, with node",
+  "homepage": "https://github.com/m00shm00sh/bd05gator#readme",
+  "bugs": {
+    "url": "https://github.com/m00shm00sh/bd05gator/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m00shm00sh/bd05gator.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "npx tsc",
+    "start": "tsx src/index.ts",
+    "dev": "tsx src/index.ts",
+    "test": "vitest --run"
+  },
+  "dependencies": {
+    "@types/node": "^25.0.3",
+    "drizzle-orm": "^0.45.1",
+    "fast-xml-parser": "^5.3.3",
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.8",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  }
+}
